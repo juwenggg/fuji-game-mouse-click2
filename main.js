@@ -153,13 +153,9 @@ window.onload = function () {
       //     }
       //   }, this);
 
-      game.canvas.addEventListener("touchstart", (e) => {
-        e.preventDefault();
-        if (!gameOver && bird && bird.body) {
-          bird.body.velocity.y = -birdFlapPower * 1.53;
-        }
-      });
-
+      // Make sure touch is enabled in your game creation
+      game.input.touch.start();
+      
       game.input.onDown.add(() => {
         if (!gameOver && bird && bird.body) {
           bird.body.velocity.y = -birdFlapPower * 1.53;
